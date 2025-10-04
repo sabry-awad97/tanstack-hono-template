@@ -5,7 +5,9 @@
 
 import "dotenv/config";
 
+import boxen from "boxen";
 import { Hono } from "hono";
+import * as pc from "picocolors";
 import { Container } from "./config/container";
 import { config } from "./config/env";
 import { registerRoutes } from "./interfaces/routes";
@@ -38,14 +40,25 @@ registerRoutes(api, {
 });
 
 // Startup logging
-console.log("\n🚀 ================================");
-console.log("🚀 Server Starting...");
-console.log("🚀 ================================");
-console.log(`📍 Port: ${config.port}`);
-console.log(`🌐 URL: http://localhost:${config.port}`);
-console.log(`🔧 Environment: ${config.nodeEnv}`);
-console.log(`⏰ Started at: ${new Date().toLocaleString()}`);
-console.log("🚀 ================================\n");
+const startupMessage = `
+${pc.cyan(pc.bold("🚀 Server Starting..."))}
+
+${pc.green("📍 Port:")}        ${pc.white(config.port.toString())}
+${pc.green("🌐 URL:")}         ${pc.blue(pc.underline(`http://localhost:${config.port}`))}
+${pc.green("🔧 Environment:")} ${pc.yellow(config.nodeEnv)}
+${pc.green("⏰ Started at:")}  ${pc.white(new Date().toLocaleString())}
+`;
+
+console.log(
+  boxen(startupMessage, {
+    padding: 1,
+    margin: 1,
+    borderStyle: "round",
+    borderColor: "cyan",
+    title: "TanStack Hono Template",
+    titleAlignment: "center",
+  })
+);
 
 export default {
   port: config.port,
